@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.digex.proto";
+option java_outer_classname = "NumbersProto";
+
+package numbers;
+
+service NumbersService {
+  rpc GetNumberStream (NumberRange) returns (stream NumberResponse);
+}
+
+message NumberRange {
+  int32 firstValue = 1;
+  int32 lastValue = 2;
+}
+
+message NumberResponse {
+  int32 value = 1;
+}
